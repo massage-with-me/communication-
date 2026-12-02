@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حلويات جار القمر - روابط التواصل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, #5e3f21 0%, #3b2613 50%, #1f1309 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+
+    /* إضاءة دافئة متحركة في الخلفية */
+    .ambient-light {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 206, 115, 0.34), transparent 45%),
+        radial-gradient(circle at 78% 75%, rgba(235, 165, 65, 0.24), transparent 50%);
+      animation: lightPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes lightPulse {
+      0% {
+        transform: scale(1) translateY(0px);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.08) translateY(-14px);
+        opacity: 1;
+      }
+    }
+
+    /* طبقة المثلثات الصاعدة من الأسفل */
+    .triangles-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .triangle {
+      position: absolute;
+      bottom: -80px;
+      width: 0;
+      height: 0;
+      border-left: var(--size, 18px) solid transparent;
+      border-right: var(--size, 18px) solid transparent;
+      border-bottom: calc(var(--size, 18px) * 1.73) solid rgba(255, 214, 130, var(--alpha, 0.25));
+      filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.25));
+      animation: riseTriangle var(--duration, 10s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes riseTriangle {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      88% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 24px)) rotate(var(--spin, 140deg));
+        opacity: 0;
+      }
+    }
+
+    /* الحاوية الشفافة */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      background: transparent;
+      text-align: center;
+    }
+
+    /* الشعار الدائري المتحرك بإضاءة ناعمة */
+    .logo-wrapper {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fdf9f0 55%, #ead8b3 100%);
+      border: 4px solid #dfc389;
+      box-shadow:
+        0 0 24px rgba(255, 210, 120, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: logoFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow:
+          0 0 22px rgba(255, 210, 120, 0.32),
+          0 10px 26px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow:
+          0 0 34px rgba(255, 218, 138, 0.55),
+          0 14px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .logo-wrapper svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .welcome-text {
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.7;
+      color: #fffaf0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .sub-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8da9c;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      margin-bottom: 18px;
+    }
+
+    .top-socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .top-socials a {
+      color: #fffaf0;
+      font-size: 25px;
+      text-decoration: none;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .top-socials a:hover {
+      transform: scale(1.16);
+      color: #ffd988;
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      padding: 15px 54px;
+      border-radius: 50px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      font-size: 16.5px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    .link-card:active {
+      transform: scale(0.98);
+    }
+
+    .link-icon {
+      position: absolute;
+      left: 15px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .icon-menu {
+      background-color: #111111;
+      color: #ffffff;
+      font-size: 17px;
+    }
+
+    .icon-facebook {
+      color: #1877f2;
+      font-size: 31px;
+    }
+
+    .icon-instagram {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+      color: #ffffff;
+      font-size: 20px;
+    }
+
+    .icon-tiktok {
+      background-color: #000000;
+      color: #ffffff;
+      font-size: 18px;
+    }
+
+    .icon-whatsapp {
+      background-color: #25d366;
+      color: #ffffff;
+      font-size: 22px;
+    }
+
+    .dots-icon {
+      position: absolute;
+      right: 18px;
+      color: #888888;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-light"></div>
+  <div class="triangles-layer" id="trianglesLayer"></div>
+
+  <div class="container">
+    <div class="logo-wrapper">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#c8b282" stroke-width="2" />
+        <polygon points="100,20 103,28 111,28 104,33 107,41 100,36 93,41 96,33 89,28 97,28" fill="#111" />
+        <polygon points="80,27 82,32 87,32 83,35 84,40 80,37 76,40 77,35 73,32 78,32" fill="#111" />
+        <polygon points="120,27 122,32 127,32 123,35 124,40 120,37 116,40 117,35 113,32 118,32" fill="#111" />
+        <path d="M96 52 A44 44 0 1 0 132 124 A34 34 0 1 1 96 52 Z" fill="#111" />
+        <path d="M48 122 A62 62 0 0 0 152 122" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+        <text x="122" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#111" font-family="serif">GAR</text>
+        <text x="122" y="75" text-anchor="middle" font-size="11" font-weight="800" fill="#111" font-family="serif">ALLKAMAR</text>
+        <text x="115" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#111" font-family="Cairo, sans-serif">جار القمر</text>
+        <text x="100" y="156" text-anchor="middle" font-size="12" fill="#111">★ ★ ★ ★ ★</text>
+        <text x="100" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#8b6b35" font-family="Cairo, sans-serif">لـلـحـلـويـات</text>
+      </svg>
+    </div>
+
+    <p class="welcome-text">
+      شكرا لك على تواصلك مع حلويات جار القمر<br />
+      من فضلك أخبرنا كيف يمكننا خدمتك 😘
+    </p>
+
+    <p class="sub-text">الاستفسار على اسعار اضغط هنا 👇</p>
+
+    <div class="top-socials">
+      <a href="https://wa.me/905368712611" target="_blank" rel="noopener" aria-label="واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a href="https://www.tiktok.com/@garalkamar4?_r=1&_t=ZN-9B4JtWDpAUo" target="_blank" rel="noopener" aria-label="تيك توك">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.instagram.com/garalkamar1?dlrf=MWxzN2V6Y2RmN3JkZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="انستغرام">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/share/1JmGg8aFve/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <div class="links-list">
+      <a class="link-card" href="https://hlwyatjaralqmr47-glitch.github.io/jar-al-qamar/" target="_blank" rel="noopener">
+        <span class="link-icon icon-menu"><i class="fa-solid fa-utensils"></i></span>
+        <span>منيو المحل</span>
+        <span class="dots-icon"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      </a>
+
+      <a class="link-card" href="https://www.facebook.com/share/1JmGg8aFve/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <span class="link-icon icon-facebook"><i class="fa-brands fa-facebook"></i></span>
+        <span>رابط الفيس 👇</span>
+        <span class="dots-icon"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      </a>
+
+      <a class="link-card" href="https://www.instagram.com/garalkamar1?dlrf=MWxzN2V6Y2RmN3JkZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+        <span class="link-icon icon-instagram"><i class="fa-brands fa-instagram"></i></span>
+        <span>رابط انستا 👇</span>
+        <span class="dots-icon"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      </a>
+
+      <a class="link-card" href="https://www.tiktok.com/@garalkamar4?_r=1&_t=ZN-9B4JtWDpAUo" target="_blank" rel="noopener">
+        <span class="link-icon icon-tiktok"><i class="fa-brands fa-tiktok"></i></span>
+        <span>رابط التك توك 👇</span>
+        <span class="dots-icon"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      </a>
+
+      <a class="link-card" href="https://wa.me/905368712611" target="_blank" rel="noopener">
+        <span class="link-icon icon-whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+        <span>تواصل مباشر واتساب 👇</span>
+        <span class="dots-icon"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const layer = document.getElementById('trianglesLayer');
+      if (!layer) return;
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const tri = document.createElement('span');
+        tri.className = 'triangle';
+        const size = 10 + Math.round(Math.random() * 18);
+        const left = Math.round(Math.random() * 96);
+        const duration = (7 + Math.random() * 7).toFixed(1) + 's';
+        const delay = (-Math.random() * 10).toFixed(1) + 's';
+        const alpha = (0.14 + Math.random() * 0.24).toFixed(2);
+        const drift = Math.round((Math.random() - 0.5) * 80) + 'px';
+        const spin = Math.round((Math.random() - 0.5) * 260) + 'deg';
+
+        tri.style.setProperty('--size', size + 'px');
+        tri.style.left = left + '%';
+        tri.style.setProperty('--duration', duration);
+        tri.style.setProperty('--delay', delay);
+        tri.style.setProperty('--alpha', alpha);
+        tri.style.setProperty('--drift', drift);
+        tri.style.setProperty('--spin', spin);
+        layer.appendChild(tri);
+      }
+    })();
+  </script>
+</body>
+</html>
